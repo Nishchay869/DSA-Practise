@@ -106,6 +106,24 @@ public class linkedlist {
         
     return -1;
     }
+    //recursive search
+    public int helper(Node head , int key){
+        if(head == null){
+            return -1;
+        }
+        if(head.data == key){
+            return 0;
+        }
+        int idx = helper(head.next,key);
+        if(idx ==-1){
+            return -1;
+        }
+        return idx+1;
+    }
+    public int recSearch(int key){
+        return helper(head,key);
+    }
+
     //Print function
     public void print(){
         Node temp = head;
@@ -136,6 +154,8 @@ public class linkedlist {
         ll.print();
         System.out.println(ll.size); 
         System.out.println(ll.search(6)); 
+        System.out.println(ll.recSearch(6)); 
+        System.out.println(ll.recSearch(12)); 
        
 
 
