@@ -91,8 +91,20 @@ public class linkedlist {
         tail= prev;
         size--;
         return val;
-
-
+    }
+    //iterative search for key
+    public int search(int key){
+        Node temp = head;
+        int idx=0;
+        while(temp!=null){
+            if(temp.data == key){
+               return idx; 
+            }   
+           temp = temp.next;
+            idx++;
+        }
+        
+    return -1;
     }
     //Print function
     public void print(){
@@ -123,6 +135,8 @@ public class linkedlist {
         ll.removeLast();
         ll.print();
         System.out.println(ll.size); 
+        System.out.println(ll.search(6)); 
+       
 
 
     }
