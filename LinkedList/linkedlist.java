@@ -136,6 +136,27 @@ public class linkedlist {
         }
         head = prev;                //updates the list's head to this node, completing the reversal.
     }
+    //remove nth node from end
+    public void removeIthNode(int n){
+        int sz = 0;
+        Node temp = head;
+        while(temp!=null){
+            temp = temp.next;
+            sz++;
+        }
+        if(n == sz){
+            head = head.next;
+        }
+        int i =0;
+        int iToFind = size-n;
+        Node prev = head;
+        while(i < iToFind){
+            prev = prev.next;
+            i++;
+        }
+        prev.next = prev.next.next;
+        return;
+    }
 
     //Print function
     public void print(){
@@ -169,8 +190,11 @@ public class linkedlist {
         System.out.println(ll.search(6)); 
         System.out.println(ll.recSearch(6)); 
         System.out.println(ll.recSearch(12)); 
-        ll.reversell();
+        // ll.reversell();
+        // ll.print();
+        ll.removeIthNode(2);
         ll.print();
+
        
 
 
