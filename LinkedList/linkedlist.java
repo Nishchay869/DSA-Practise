@@ -192,6 +192,19 @@ public class linkedlist {
         }
         return true;
     }
+    //check linked list is cycle floyd cycle find algorithm
+    public static boolean isCycle(){
+        Node fast = head;
+        Node slow = head;
+        while(fast!=null && fast.next!=null){
+            slow = slow.next;
+            fast = fast.next.next;
+            if(fast == slow){
+                return true;
+            }
+        }
+        return false;
+    }
 
     //Print function
     public void print(){
@@ -204,13 +217,13 @@ public class linkedlist {
     }
     public static void main(String args[]){
         linkedlist ll = new linkedlist();
-        ll.print();
-        ll.addFirst(2);
-        ll.print();
-        ll.addFirst(1);
-        ll.print();
-        ll.addLast(1);
-        ll.print();
+        // ll.print();
+        // ll.addFirst(2);
+        // ll.print();
+        // ll.addFirst(1);
+        // ll.print();
+        // ll.addLast(1);
+        // ll.print();
         // ll.addLast(4);
         // ll.print();
         // ll.add(2,6);
@@ -229,7 +242,12 @@ public class linkedlist {
         // // ll.print();
         // ll.removeIthNode(2);
         // ll.print();
-        System.out.print(ll.checkPalindrome());
+        // System.out.print(ll.checkPalindrome());
+        head = new Node(1);
+        head.next = new Node(2);
+        head.next.next = new Node(3);
+        head.next.next.next = new Node(4);
+        System.out.print(ll.isCycle());
 
        
 
