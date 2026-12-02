@@ -123,6 +123,19 @@ public class linkedlist {
     public int recSearch(int key){
         return helper(head,key);
     }
+    //reverse the linked list
+    public void reversell(){
+        Node prev = null;
+        Node curr = tail = head;
+        Node next;
+        while(curr != null){
+            next = curr.next;
+            curr.next = prev;           //since the old head will become the new tail
+            prev = curr;
+            curr = next;
+        }
+        head = prev;                //updates the list's head to this node, completing the reversal.
+    }
 
     //Print function
     public void print(){
@@ -156,6 +169,8 @@ public class linkedlist {
         System.out.println(ll.search(6)); 
         System.out.println(ll.recSearch(6)); 
         System.out.println(ll.recSearch(12)); 
+        ll.reversell();
+        ll.print();
        
 
 
