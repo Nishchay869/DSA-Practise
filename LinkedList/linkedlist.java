@@ -157,6 +157,41 @@ public class linkedlist {
         prev.next = prev.next.next;
         return;
     }
+    //find mid helper funtion
+    public Node findmid(Node head){
+        Node slow = head;
+        Node fast = head;
+        while(fast!=null && fast.next!=null){
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        return slow;
+    }
+    public boolean checkPalindrome(){
+        if(head == null || head.next == null){
+            return true;
+        }
+        Node midNode = findmid(head);
+        Node prev = null;
+        Node curr = midNode;
+        while(curr!=null){
+            Node next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+        //chek palindrome
+        Node right = prev;
+        Node left = head;
+        while(right!=null){
+            if(left.data != right.data){
+                return false;
+            }
+            left = left.next;
+            right= right.next;
+        }
+        return true;
+    }
 
     //Print function
     public void print(){
@@ -174,26 +209,27 @@ public class linkedlist {
         ll.print();
         ll.addFirst(1);
         ll.print();
-        ll.addLast(3);
+        ll.addLast(1);
         ll.print();
-        ll.addLast(4);
-        ll.print();
-        ll.add(2,6);
-        ll.print();
-        System.out.println(ll.size);    
-        ll.removeFirst();    
-        ll.print();
-        System.out.println(ll.size); 
-        ll.removeLast();
-        ll.print();
-        System.out.println(ll.size); 
-        System.out.println(ll.search(6)); 
-        System.out.println(ll.recSearch(6)); 
-        System.out.println(ll.recSearch(12)); 
-        // ll.reversell();
+        // ll.addLast(4);
         // ll.print();
-        ll.removeIthNode(2);
-        ll.print();
+        // ll.add(2,6);
+        // ll.print();
+        // System.out.println(ll.size);    
+        // ll.removeFirst();    
+        // ll.print();
+        // System.out.println(ll.size); 
+        // ll.removeLast();
+        // ll.print();
+        // System.out.println(ll.size); 
+        // System.out.println(ll.search(6)); 
+        // System.out.println(ll.recSearch(6)); 
+        // System.out.println(ll.recSearch(12)); 
+        // // ll.reversell();
+        // // ll.print();
+        // ll.removeIthNode(2);
+        // ll.print();
+        System.out.print(ll.checkPalindrome());
 
        
 
